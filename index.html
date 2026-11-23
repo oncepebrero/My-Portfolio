@@ -1688,6 +1688,7 @@ header.hm.hero::after{display:none}
 
 
 
+
 </head>
 <body>
 <div id="bar"></div><div id="intro" aria-hidden="true"><div class="in"><div class="mk" id="introMk"></div><span class="mono">Gwen Basconcillo</span><div class="br"><i></i></div></div></div><div id="cur" aria-hidden="true"><b></b></div><div id="curl" aria-hidden="true"></div>
@@ -1776,7 +1777,7 @@ header.hm.hero::after{display:none}
 </div></section>
 
 <section class="pg" id="services"><div class="w">
-  <div class="sh rv"><div><span class="mono">04 — Services</span><h2>What I can take <em>off your plate.</em></h2></div><span class="hat-st">Designed · Built · Tested ✦</span></div>
+  <div class="sh rv"><div><span class="mono">04 — Services</span><h2>What I can take <em>off your plate.</em></h2></div><span class="hat-st">Designed · Built · Tested</span></div>
   <div class="hats">
     <div class="rv" style="transition-delay:0ms"><article class="hat" style="--c:var(--d)"><span class="hat-n mono">01</span><h3><span>UI/UX Designer</span></h3><p>Flows and screens that make the next step obvious.</p><ul class="hat-l"><li>User flows &amp; wireframes</li><li>Interactive prototypes</li><li>Usability-first layouts</li></ul><div class="hat-t"><span>Canva</span><span>Visual Paradigm</span></div></article></div>
     <div class="rv" style="transition-delay:70ms"><article class="hat" style="--c:var(--b)"><span class="hat-n mono">02</span><h3><span>Front-end Developer</span></h3><p>Approved designs turned into responsive, working interfaces.</p><ul class="hat-l"><li>Responsive builds</li><li>Clean HTML, CSS &amp; JS</li><li>Checked on every screen size</li></ul><div class="hat-t"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span></div></article></div>
@@ -1814,7 +1815,7 @@ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia(
 $('#yr').textContent=new Date().getFullYear();
 // marquee
 const items=['UI/UX Design','Front-End Development','QA Testing','Bug Reporting','Graphic Design','Technical Docs','Virtual Assistance','Social Media'];
-const h=items.map(t=>`<span class="mono">${t} <b style="color:var(--d)">✦</b></span>`).join('');$('#mq').innerHTML=h+h;
+const h=items.map(t=>`<span class="mono">${t}</span>`).join('');$('#mq').innerHTML=h+h;
 // theme
 const root=document.documentElement;
 try{const s=localStorage.getItem('gb-theme');if(s)root.dataset.theme=s}catch(e){}
