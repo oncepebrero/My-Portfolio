@@ -10,14 +10,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0E1D;--bg2:#10162B;--tx:#EFEBE3;--tx2:#A3A8C4;--tx3:#6C7398;--ln:rgba(239,235,227,.12);
+:root{--bg:#050505;--bg2:#0D0D0D;--tx:#EFEBE3;--tx2:#A3A8C4;--tx3:#6C7398;--ln:rgba(239,235,227,.12);
 --d:#D61C4E;--b:#1CD6CE;--t:#FEDB39;--navy:#293462;
 --serif:'Fraunces',Georgia,serif;--sans:'Inter Tight',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--ease:cubic-bezier(.2,.8,.2,1);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){}}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F3F0E8;--bg2:#E9E5DA;--tx:#12162B;--tx2:#4A5178;--tx3:#7D84AC;--ln:rgba(18,22,43,.14)}}
 :root[data-theme="light"]{--bg:#F3F0E8;--bg2:#E9E5DA;--tx:#12162B;--tx2:#4A5178;--tx3:#7D84AC;--ln:rgba(18,22,43,.14)}
-:root[data-theme="dark"]{--bg:#0A0E1D;--bg2:#10162B;--tx:#EFEBE3;--tx2:#A3A8C4;--tx3:#6C7398;--ln:rgba(239,235,227,.12)}
+:root[data-theme="dark"]{--bg:#050505;--bg2:#0D0D0D;--tx:#EFEBE3;--tx2:#A3A8C4;--tx3:#6C7398;--ln:rgba(239,235,227,.12)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--tx2);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -1630,7 +1630,54 @@ img,svg,video,canvas{max-width:100%}
 @media(prefers-reduced-motion:reduce){.sc-w{opacity:1;transform:none}.sc-bl{transition:none}}
 /* archive: 6 projects fill the grid */
 @media(min-width:901px){.wk.s4,.wk.s5{grid-column:span 2}}
+/* ══ v55: services — cute "hats" ══ */
+.hat-st{align-self:center;transform:rotate(-4deg);background:var(--t);color:#0A0E1D;font:700 .74rem var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.6rem 1.1rem;border-radius:99px;box-shadow:0 6px 0 -2px rgba(0,0,0,.2);transition:transform .4s var(--ease)}
+.hat-st:hover{transform:rotate(3deg) scale(1.06)}
+.hats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.8vw,1.4rem)}
+.hats>.rv{display:flex}
+.hat{--cx:color-mix(in srgb,var(--c) 70%,var(--tx));--rt:-.8deg;flex:1;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;gap:.7rem;padding:1.5rem 1.4rem 1.4rem;border-radius:28px;border:1.5px solid color-mix(in srgb,var(--c) 38%,var(--ln));background:color-mix(in srgb,var(--c) 11%,var(--bg2));transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.hats>.rv:nth-child(even) .hat{--rt:.8deg}
+.hat:hover{transform:translateY(-8px) rotate(var(--rt));border-color:var(--c);box-shadow:0 34px 50px -32px color-mix(in srgb,var(--c) 75%,#000)}
+.hat::after{content:'';position:absolute;z-index:-1;right:-18%;top:-24%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--c);opacity:.16;transition:transform .8s var(--ease),opacity .4s;pointer-events:none}
+.hat:hover::after{transform:scale(1.4);opacity:.3}
+.hat-n{position:absolute;right:1.3rem;top:1.2rem;color:var(--tx3)}
+.hat-i{position:relative;width:3.7rem;height:3.7rem;display:grid;place-items:center;border-radius:50% 50% 50% 16%;background:var(--c);font-style:normal;font-size:1.75rem;box-shadow:0 12px 22px -12px var(--c)}
+.hat-i::before,.hat-i::after{content:'✦';position:absolute;color:var(--cx);font-size:.95rem;opacity:0;transform:scale(0) rotate(0);transition:opacity .3s,transform .6s var(--ease)}
+.hat-i::before{right:-.7rem;top:-.5rem}
+.hat-i::after{left:-.8rem;bottom:-.2rem;font-size:.7rem;transition-delay:.12s}
+.hat:hover .hat-i{animation:hatw .75s var(--ease)}
+.hat:hover .hat-i::before,.hat:hover .hat-i::after{opacity:1;transform:scale(1) rotate(90deg)}
+@keyframes hatw{0%{transform:none}25%{transform:rotate(-14deg) scale(1.12)}55%{transform:rotate(10deg) scale(1.1)}100%{transform:none}}
+.hat h3{margin-top:.5rem;font:400 clamp(1.45rem,1.9vw,1.85rem)/1.1 var(--serif);letter-spacing:-.025em;color:var(--tx)}
+.hat h3 span{background:linear-gradient(color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 55%,transparent)) 0 88%/38% .38em no-repeat;transition:background-size .6s var(--ease)}
+.hat:hover h3 span{background-size:100% .38em}
+.hat p{font-size:.92rem;color:var(--tx2)}
+.hat-l{list-style:none;display:grid;gap:.5rem;margin:.3rem 0}
+.hat-l li{display:flex;gap:.65rem;align-items:center;font-size:.9rem;color:var(--tx)}
+.hat-l li::before{content:'✓';flex:none;width:1.3rem;height:1.3rem;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#0A0E1D;font-size:.7rem;font-weight:700;transform:scale(.8);transition:transform .45s var(--ease)}
+.hat:hover .hat-l li::before{transform:scale(1.08)}
+.hat:hover .hat-l li:nth-child(2)::before{transition-delay:.08s}
+.hat:hover .hat-l li:nth-child(3)::before{transition-delay:.16s}
+.hat-t{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.9rem}
+.hat-t span{font:500 .68rem var(--mono);letter-spacing:.04em;padding:.22rem .65rem;border-radius:99px;color:var(--tx2);background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln));transition:transform .35s var(--ease)}
+.hat:hover .hat-t span:nth-child(odd){transform:translateY(-3px)}
+.hat-cta{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;margin-top:clamp(.9rem,1.8vw,1.4rem);padding:1.3rem 1.7rem;border:2px dashed color-mix(in srgb,var(--tx) 28%,transparent);border-radius:28px;background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+.hat-cta b{display:block;font:400 clamp(1.25rem,2.1vw,1.7rem)/1.15 var(--serif);letter-spacing:-.02em;color:var(--tx)}
+.hat-cta span{font-size:.92rem}
+@media(max-width:1000px){.hats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hats{grid-template-columns:1fr}.hat-st{display:none}}
+@media(prefers-reduced-motion:reduce){.hat:hover .hat-i{animation:none}}
+/* v56: simple, flat, static background */
+header.hm.hero::after{display:none}
+/* ══ v57: minimal particle background ══ */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#credentials,#about{background:color-mix(in srgb,var(--sb) 55%,transparent)}
+/* v58: services — no icon, number pill leads the card */
+.hat-n{position:static;width:fit-content;padding:.18rem .7rem;border:1.5px solid var(--c);border-radius:99px;color:var(--cx);font-weight:600}
+.hat h3{margin-top:.4rem}
 </style>
+
+
 
 
 
@@ -1654,7 +1701,6 @@ img,svg,video,canvas{max-width:100%}
 </div></nav>
 
 <div class="pg on" id="home"><header class="hero hm" id="top">
-  <div class="hm-bg" aria-hidden="true"><i class="au a1"></i><i class="au a2"></i><i class="au a3"></i><div class="hm-grid"></div><div class="hm-spot"></div></div>
   <div class="w"><div class="hm-g">
     <div class="hm-l">
       <h1 class="hm-name" aria-label="Gwen Basconcillo"><span class="hm-ln"><span>Gwen</span></span><span class="hm-ln"><span>Basconcillo</span></span></h1>
@@ -1730,13 +1776,16 @@ img,svg,video,canvas{max-width:100%}
 </div></section>
 
 <section class="pg" id="services"><div class="w">
-  <div class="sh rv"><div><span class="mono">04 — Services</span><h2>What I can take <em>off your plate.</em></h2></div><a class="btn f" href="#contact" data-mag>Start a project →</a></div>
-  <div class="board rv">
-    <article class="col" style="--c:var(--d)"><div class="col-h"><span>Design</span><span class="mono">3 tasks</span></div><h3>UI/UX &amp; Graphic Design</h3><p>Interfaces and visuals built around usability first.</p><ul><li><b>DES-1</b>User flows &amp; wireframes</li><li><b>DES-2</b>Interactive prototypes</li><li><b>DES-3</b>Graphic &amp; brand design</li></ul></article>
-    <article class="col" style="--c:var(--b)"><div class="col-h"><span>Build</span><span class="mono">3 tasks</span></div><h3>Front-end &amp; Web Development</h3><p>Approved designs turned into responsive, working interfaces.</p><ul><li><b>DEV-1</b>Responsive builds</li><li><b>DEV-2</b>Full-stack features</li><li><b>DEV-3</b>CMS &amp; site builds</li></ul></article>
-    <article class="col" style="--c:var(--t)"><div class="col-h"><span>Test</span><span class="mono">3 tasks</span></div><h3>QA Testing &amp; Documentation</h3><p>Making sure what shipped works, and that others can follow why.</p><ul><li><b>QA-1</b>Manual test cases</li><li><b>QA-2</b>Bug reporting</li><li><b>QA-3</b>Technical docs</li></ul></article>
-    <article class="col" style="--c:var(--tx2)"><div class="col-h"><span>Support</span><span class="mono">3 tasks</span></div><h3>Admin &amp; Content Support</h3><p>The same organization and eye for detail, for everyday work.</p><ul><li><b>OPS-1</b>Virtual assistance</li><li><b>OPS-2</b>Social media management</li><li><b>OPS-3</b>Client communication</li></ul></article>
+  <div class="sh rv"><div><span class="mono">04 — Services</span><h2>What I can take <em>off your plate.</em></h2></div><span class="hat-st">Designed · Built · Tested ✦</span></div>
+  <div class="hats">
+    <div class="rv" style="transition-delay:0ms"><article class="hat" style="--c:var(--d)"><span class="hat-n mono">01</span><h3><span>UI/UX Designer</span></h3><p>Flows and screens that make the next step obvious.</p><ul class="hat-l"><li>User flows &amp; wireframes</li><li>Interactive prototypes</li><li>Usability-first layouts</li></ul><div class="hat-t"><span>Canva</span><span>Visual Paradigm</span></div></article></div>
+    <div class="rv" style="transition-delay:70ms"><article class="hat" style="--c:var(--b)"><span class="hat-n mono">02</span><h3><span>Front-end Developer</span></h3><p>Approved designs turned into responsive, working interfaces.</p><ul class="hat-l"><li>Responsive builds</li><li>Clean HTML, CSS &amp; JS</li><li>Checked on every screen size</li></ul><div class="hat-t"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span></div></article></div>
+    <div class="rv" style="transition-delay:140ms"><article class="hat" style="--c:var(--t)"><span class="hat-n mono">03</span><h3><span>Full-stack Builder</span></h3><p>The systems behind the screens, built to be used.</p><ul class="hat-l"><li>Dashboards &amp; admin panels</li><li>Databases &amp; APIs</li><li>CMS &amp; site builds</li></ul><div class="hat-t"><span>Node.js</span><span>Express</span><span>PHP</span><span>MySQL</span><span>Wix</span><span>Shopify</span></div></article></div>
+    <div class="rv" style="transition-delay:210ms"><article class="hat" style="--c:var(--t)"><span class="hat-n mono">04</span><h3><span>QA Tester &amp; Docs</span></h3><p>I find the bug before your customer does.</p><ul class="hat-l"><li>Manual test cases</li><li>Clear, reproducible bug reports</li><li>Technical documentation</li></ul><div class="hat-t"><span>Test cases</span><span>Bug reports</span><span>Docs</span></div></article></div>
+    <div class="rv" style="transition-delay:280ms"><article class="hat" style="--c:var(--d)"><span class="hat-n mono">05</span><h3><span>Graphic &amp; Brand Designer</span></h3><p>Logos and visuals that all look like they belong together.</p><ul class="hat-l"><li>Logo concepts</li><li>Social &amp; marketing visuals</li><li>Mockups</li></ul><div class="hat-t"><span>Canva</span><span>Picsart</span></div></article></div>
+    <div class="rv" style="transition-delay:350ms"><article class="hat" style="--c:var(--b)"><span class="hat-n mono">06</span><h3><span>Virtual Assistant</span></h3><p>Organized, reliable help for everyday work.</p><ul class="hat-l"><li>Admin &amp; inbox support</li><li>Social media management</li><li>Client communication</li></ul><div class="hat-t"><span>Scheduling</span><span>Content</span><span>Support</span></div></article></div>
   </div>
+  <div class="hat-cta rv"><div><b>Not sure which hat you need?</b><span>Tell me the problem — I’ll pick the right one.</span></div><a class="btn f" href="#contact" data-mag>Start a project →</a></div>
 </div></section>
 
 <section class="pg" id="about"><div class="w"><div class="ab2 rv">
@@ -1936,6 +1985,47 @@ s.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEv
   const go=e.target.closest('[data-go]');if(go){const t=$('#sc'+go.dataset.go);t&&t.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});return}
   const d=e.target.closest('[data-d]');if(d)openLb(+d.dataset.d)});
  G.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const f=e.target.closest('.sc-f');if(!f||e.target!==f)return;e.preventDefault();openLb(+f.dataset.d)});
+})();
+
+// ── v57 minimal particle background (small drifting dots + faint links) ──
+(function(){
+ const DENSITY=20000,MAX=90,MIN=26,SPEED=.16,LINK=130,MOUSE=170; // tweak these to taste
+ const cv=document.createElement('canvas');cv.id='fx';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+ const ctx=cv.getContext('2d');if(!ctx)return;
+ const root=document.documentElement,TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a);
+ let W=0,H=0,dpr=1,col='#EFEBE3',ps=[],mx=-9999,my=-9999,raf=0,last=performance.now(),lw=0,lh=0;
+ const mk=()=>({x:rnd(0,W),y:rnd(0,H),vx:rnd(-SPEED,SPEED),vy:rnd(-SPEED,SPEED),r:rnd(.8,1.9),a:rnd(.3,.75),t:rnd(0,TAU)});
+ function size(force){
+  if(!force&&Math.abs(innerWidth-lw)<1&&Math.abs(innerHeight-lh)<120)return;
+  const ow=W||innerWidth,oh=H||innerHeight;W=lw=innerWidth;H=lh=innerHeight;dpr=Math.min(devicePixelRatio||1,1.75);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.max(MIN,Math.min(MAX,Math.round(W*H/DENSITY)));
+  ps.forEach(p=>{p.x*=W/ow;p.y*=H/oh});
+  while(ps.length<n)ps.push(mk());ps.length=n}
+ size(true);
+ const readC=()=>{col=getComputedStyle(root).getPropertyValue('--tx').trim()||col;if(rm)draw(performance.now())};
+ function draw(now){
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=col;ctx.strokeStyle=col;ctx.lineWidth=.7;
+  for(let i=0;i<ps.length;i++){const p=ps[i];
+   for(let j=i+1;j<ps.length;j++){const q=ps[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+    if(d<LINK*LINK){ctx.globalAlpha=(1-Math.sqrt(d)/LINK)*.16;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+   const dx=p.x-mx,dy=p.y-my,d=dx*dx+dy*dy;
+   if(d<MOUSE*MOUSE){ctx.globalAlpha=(1-Math.sqrt(d)/MOUSE)*.3;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke()}
+   ctx.globalAlpha=p.a*(.75+.25*Math.sin(now*.0011+p.t));ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,TAU);ctx.fill()}
+  ctx.globalAlpha=1}
+ function frame(now){
+  raf=requestAnimationFrame(frame);const dt=Math.min(2.5,(now-last)/16.67||1);last=now;
+  for(const p of ps){p.x+=p.vx*dt;p.y+=p.vy*dt;
+   if(p.x<-10)p.x=W+10;else if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;else if(p.y>H+10)p.y=-10;
+   const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<110*110&&d2>1){const d=Math.sqrt(d2),f=(1-d/110)*.5*dt;p.x+=dx/d*f;p.y+=dy/d*f}}
+  draw(now)}
+ addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){mx=e.clientX;my=e.clientY}},{passive:true});
+ document.addEventListener('pointerleave',()=>{mx=my=-9999});
+ new MutationObserver(readC).observe(root,{attributes:true,attributeFilter:['data-theme']});
+ matchMedia('(prefers-color-scheme:light)').addEventListener('change',readC);readC();
+ if(rm){draw(performance.now());addEventListener('resize',()=>{size();draw(performance.now())})}
+ else{raf=requestAnimationFrame(frame);addEventListener('resize',()=>size());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else{last=performance.now();raf=requestAnimationFrame(frame)}})}
 })();
 </script>
 
